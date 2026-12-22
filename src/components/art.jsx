@@ -77,7 +77,7 @@ export function DragonEye({ className = '' }) {
     return () => window.removeEventListener('pointermove', move)
   }, [reduced])
 
-  const lids = 'M-110 0C-70 -54 40 -66 110 -6C50 52 -60 56 -110 0Z'
+  const lids = 'M-110 0C-60 -62 60 -62 110 0C60 58 -60 58 -110 0Z'
   return (
     <svg ref={svg} viewBox="-120 -70 240 140" className={className} role="img" aria-label="A dragon eye">
       <defs>
@@ -98,7 +98,7 @@ export function DragonEye({ className = '' }) {
         </g>
       </g>
       <path d={lids} className="vein" strokeWidth="2.5" />
-      <path d="M-116 -6C-70 -68 50 -76 116 -20" className="vein" strokeWidth="1" opacity="0.5" />
+      <path d="M-116 -10C-62 -78 62 -78 116 -10" className="vein" strokeWidth="1" opacity="0.5" />
     </svg>
   )
 }

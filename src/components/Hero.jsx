@@ -64,12 +64,15 @@ export function Hero({ color }) {
   const introOpacity = useTransform(p, [0.08, 0.32], [1, 0])
   const topY = useTransform(p, [0, 0.35], ['0%', '-60%'])
   const bottomY = useTransform(p, [0, 0.35], ['0%', '60%'])
-  const eyeScale = useTransform(p, [0.2, 0.6], [1, 1.45])
-  const eyeY = useTransform(p, [0.2, 0.6], ['0svh', '2svh'])
+  const eyeScale = useTransform(p, [0.2, 0.6], [0.8, 1.3])
+  const eyeY = useTransform(p, [0.2, 0.6], ['0%', '-19%'])
   const titleOpacity = useTransform(p, [0.42, 0.66], [0, 1])
   const titleY = useTransform(p, [0.42, 0.66], [40, 0])
 
   const headline = 'display text-center text-[clamp(3.6rem,13vw,11rem)] drop-shadow-[0_4px_24px_rgb(0_0_0/0.9)]'
+
+  // wings and eye share this box, so the eye keeps its place between them on every screen
+  const stage = 'w-full shrink-0 md:w-[min(98vw,170svh)]'
 
   const title = (
     <>
@@ -84,7 +87,7 @@ export function Hero({ color }) {
       <div className="sticky top-0 h-svh min-h-[560px] overflow-hidden bg-[radial-gradient(ellipse_at_center,#1c1218,var(--color-obsidian)_70%)]">
         <Particles color={color} />
         <motion.div style={{ y: wingY }} className="absolute inset-0 flex items-center justify-center">
-          <Wings spread={spread} drift={drift} className="w-[132vw] max-w-none shrink-0 md:w-[min(98vw,170svh)]" />
+          <Wings spread={spread} drift={drift} className={stage} />
         </motion.div>
 
         {/* character art, once hero.image is set in config.js */}
@@ -95,13 +98,15 @@ export function Hero({ color }) {
         )}
 
         {/* central motif */}
-        <div className="pointer-events-none absolute inset-x-0 top-[34svh] flex justify-center">
-          <motion.div style={{ scale: eyeScale, y: eyeY }} className="relative w-[min(56vw,19rem)]">
-            {/* until there is art: a soft dark halo behind the eye */}
-            {!hero.image && <div aria-hidden="true" className="absolute top-1/2 left-1/2 aspect-[4/5] w-[125%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(5_4_7/0.85)_40%,color-mix(in_srgb,var(--element)_13%,transparent)_70%,transparent)]" />}
-            <DragonEye className="relative w-full drop-shadow-[0_0_28px_var(--element)]" />
-          </motion.div>
-        </div>
+        <motion.div style={{ y: wingY }} className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className={`relative aspect-[16/9] ${stage}`}>
+            <motion.div style={{ scale: eyeScale, y: eyeY }} className="absolute top-[34.6%] left-[40%] w-[20%]">
+              {/* until there is art: a soft dark halo behind the eye */}
+              {!hero.image && <div aria-hidden="true" className="absolute top-1/2 left-1/2 aspect-[4/5] w-[125%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(5_4_7/0.85)_40%,color-mix(in_srgb,var(--element)_13%,transparent)_70%,transparent)]" />}
+              <DragonEye className="relative w-full drop-shadow-[0_0_28px_var(--element)]" />
+            </motion.div>
+          </div>
+        </motion.div>
 
         <h1 className="sr-only">{site.title} ({site.romaji}, {site.kanji}) by {site.author}: {hero.headline.join(' ')}</h1>
         <motion.div aria-hidden="true" style={reduced ? undefined : { opacity: introOpacity, y: topY }} className="absolute inset-x-0 top-[4.5rem]">
